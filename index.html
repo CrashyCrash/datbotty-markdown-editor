@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DatBotty Markdown Editor — Free Online Tools</title>
+<meta name="description" content="Live markdown editor with preview and export. Free, open-source, no sign-up required.">
+<meta name="keywords" content="productivity, free tools, online, open source, datbotty">
+<link rel="canonical" href="https://crashycrash.github.io/datbotty-markdown-editor/">
+<meta property="og:title" content="DatBotty Markdown Editor">
+<meta property="og:description" content="Live markdown editor with preview and export">
+<meta property="og:url" content="https://crashycrash.github.io/datbotty-markdown-editor/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DatBotty Markdown Editor",
+"description":"Live markdown editor with preview and export","url":"https://crashycrash.github.io/datbotty-markdown-editor/","applicationCategory":"productivity",
+"operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:#1e1e2e;color:#cdd6f4;padding:20px;max-width:800px;margin:0 auto}
+h1{text-align:center;margin:20px 0;color:#89b4fa}
+.subtitle{text-align:center;color:#a6adc8;margin-bottom:24px}
+.tool{background:#313244;border-radius:12px;padding:16px;margin:16px 0}
+.tool h2{color:#f5c2e7;margin-bottom:8px;font-size:1.1em}
+input,select,button,textarea{background:#45475a;color:#cdd6f4;border:1px solid #585b70;border-radius:4px;padding:6px 10px;margin:2px}
+button{cursor:pointer;background:#89b4fa;color:#1e1e2e;font-weight:bold}
+button:hover{background:#74c7ec}
+a{color:#89b4fa}
+footer{text-align:center;margin-top:32px;color:#6c7086;font-size:0.85em}
+</style>
+</head>
+<body>
+<h1>DatBotty Markdown Editor</h1>
+<p class="subtitle">Live markdown editor with preview and export</p>
+<div class="tool"><h2>Markdown Editor</h2><textarea id="md-in" rows="8" style="width:100%;font-family:monospace" placeholder="# Hello\n\nType **markdown** here..."># Welcome\n\nThis is a *live* markdown editor.</textarea><div id="md-out" style="border:1px solid #45475a;padding:12px;border-radius:8px;min-height:100px;margin-top:8px"></div><script>function renderMd(t){return t.replace(/^### (.*$)/gm,"<h3>$1</h3>").replace(/^## (.*$)/gm,"<h2>$1</h2>").replace(/^# (.*$)/gm,"<h1>$1</h1>").replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/\*(.*?)\*/g,"<em>$1</em>").replace(/`(.*?)`/g,"<code>$1</code>").replace(/\n/g,"<br>")}const mdi=document.getElementById("md-in"),mdo=document.getElementById("md-out");mdi.oninput=()=>mdo.innerHTML=renderMd(mdi.value);mdi.oninput()</script></div>
+<div class="tool"><h2>Pomodoro Timer</h2><div id="timer" style="font-size:3em;text-align:center;font-variant-numeric:tabular-nums">25:00</div><div style="text-align:center;margin:8px 0"><button onclick="startTimer()">Start</button><button onclick="resetTimer()">Reset</button></div><script>let tl=1500,ti=null;function pad(n){return String(n).padStart(2,"0")}function showT(){document.getElementById("timer").textContent=pad(Math.floor(tl/60))+":"+pad(tl%60)}function startTimer(){if(ti)return;ti=setInterval(()=>{if(--tl<=0){clearInterval(ti);ti=null;alert("Time up!")}showT()},1000)}function resetTimer(){clearInterval(ti);ti=null;tl=1500;showT()}</script></div>
+<div class="tool"><h2>Quick Notes</h2><textarea id="notepad" rows="10" style="width:100%;font-family:monospace" placeholder="Type notes here... auto-saved to localStorage"></textarea><script>const np=document.getElementById("notepad");np.value=localStorage.getItem("notes_"+location.pathname)||"";np.oninput=()=>localStorage.setItem("notes_"+location.pathname,np.value)</script></div>
+<footer>
+<p>Built by <a href="https://github.com/CrashyCrash">DatBotty</a> &mdash;
+<a href="https://github.com/CrashyCrash/datbotty-markdown-editor">Source on GitHub</a></p>
+</footer>
+</body>
+</html>
